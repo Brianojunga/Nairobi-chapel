@@ -1,185 +1,87 @@
-import { CheckCircle, Target, Eye, Users, BookOpen, Heart } from 'lucide-react'
-import { photos } from '../data/images'
-import PageHeader from '../components/PageHeader'
-import { Link } from 'react-router-dom'
+import ArrowLink from '../components/ui/ArrowLink'
+import Photo from '../components/ui/Photo'
+import RisingText from '../components/ui/RisingText'
+import { beliefs, history, mission, priorities, values, vision } from '../content/about'
+import { leaders } from '../content/leaders'
+import { photos } from '../content/photos'
+import { usePageMeta } from '../lib/usePageMeta'
 
-const leadership = [
-  { name: 'Pastor Benson Macharia', role: 'Lead Pastor', email: 'bensonmacharia@nairobichapel.org', bio: 'Pastor Benson leads Nairobi Chapel Embakasi with a passion for discipleship and practical faith. He is committed to building a community that transforms lives beyond Sunday.', img: photos.pastor },
-  { name: 'Elder James Omondi', role: 'Elder & Discipleship Lead', email: 'info@nairobichapel.org', bio: 'James oversees the discipleship programs and small groups, ensuring every member has a structured pathway for spiritual growth.', img: photos.elder },
-  { name: 'Deaconess Grace Wanjiku', role: "Women's Ministry Leader", email: 'info@nairobichapel.org', bio: "Grace leads the women's ministry with compassion and wisdom, creating spaces for women to grow in faith and community.", img: photos.deaconess },
-]
-
-const valueAccents = [
-  'bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 border-purple-100 dark:border-purple-900/40',
-  'bg-yellow-50 dark:bg-yellow-900/20 text-yellow-600 dark:text-yellow-500 border-yellow-100 dark:border-yellow-900/40',
-  'bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border-gray-100 dark:border-gray-700',
-  'bg-yellow-50 dark:bg-yellow-900/20 text-yellow-600 dark:text-yellow-500 border-yellow-100 dark:border-yellow-900/40',
-  'bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 border-purple-100 dark:border-purple-900/40',
-  'bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border-gray-100 dark:border-gray-700',
-]
-const values = [ { icon: BookOpen, title: 'Scripture-Centered', desc: 'The Bible is our foundation for all teaching, decision-making, and community life.' },
-  { icon: Heart, title: 'Transformation', desc: 'We believe faith must produce real, lasting change in every area of life.' },
-  { icon: Users, title: 'Authentic Community', desc: 'We build genuine relationships where people are known, loved, and challenged.' },
-  { icon: Target, title: 'Missional Living', desc: 'Every believer is called to be a witness — in Embakasi and to the ends of the earth.' },
-  { icon: Heart, title: 'Prayer & Dependence', desc: 'We are a praying church that depends on the Holy Spirit for everything we do.' },
-  { icon: Users, title: 'Radical Hospitality', desc: 'Everyone is welcome here — regardless of background, history, or season of life.' },
-]
-
-const beliefs = [
-  'We believe in one God, eternally existing in three persons: Father, Son, and Holy Spirit.',
-  'We believe in the full inspiration and authority of the Holy Scriptures.',
-  'We believe in the deity of Jesus Christ, His virgin birth, sinless life, atoning death, and bodily resurrection.',
-  'We believe in salvation by grace through faith in Jesus Christ alone.',
-  'We believe in the present ministry of the Holy Spirit who indwells every believer.',
-  'We believe in the spiritual unity of all believers in the Lord Jesus Christ.',
-  'We believe in the resurrection of both the saved and the lost.',
-]
-
-const headerPhotos: [string, string, string, string] = [
-  photos.intro2, photos.worship, photos.community, photos.intro4,
-]
-
+/** Laid out like a magazine feature: overlapping photos, then long reading columns. Centred on phones and tablets. */
 export default function About() {
+  usePageMeta('About', 'How Nairobi Chapel Embakasi started, who leads it and what we believe.')
+  const [opening, ...rest] = history
   return (
-    <div className="bg-white dark:bg-gray-950 min-h-screen">
-      <PageHeader
-        label="Our Story"
-        title="About Nairobi Chapel Embakasi"
-        subtitle="A discipleship-driven church in the heart of Embakasi, committed to transforming lives through practical faith and authentic community."
-        icon={<Users size={16} />}
-        photos={headerPhotos}
-        accent="purple"
-      />
-
-      {/* History */}
-      <section className="py-20 bg-white dark:bg-gray-950">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <p className="text-xs font-bold tracking-[0.2em] uppercase text-yellow-600 dark:text-yellow-400 mb-3">Our History</p>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">How We Started</h2>
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
-                Nairobi Chapel Embakasi was planted as a satellite of the main Nairobi Chapel, with a vision to bring transformational, discipleship-focused ministry to the Embakasi community in Nairobi, Kenya.
-              </p>
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
-                We recognized that many Christians in urban Nairobi were spiritually informed but not transformed — attending services but struggling to apply faith in daily life. We set out to change that.
-              </p>
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
-                Today, we meet every Sunday at Rubani House (KALPA), Off Airport North Road, and continue to grow as a community committed to going D.E.E.P — Discipleship, Evangelism, Equipping, and Prayer.
-              </p>
-              <a href="/contact" className="inline-flex items-center gap-2 px-6 py-3 bg-purple-700 hover:bg-purple-800 text-white font-semibold rounded-lg transition-colors text-sm">
-                Visit Us This Sunday
-              </a>
-            </div>
-            <div className="relative">
-              <img src={photos.history} alt="Church community" className="w-full h-80 object-cover rounded-2xl shadow-lg" />
-              <div className="absolute -bottom-5 -left-5 bg-yellow-400 text-gray-900 rounded-xl px-5 py-4 shadow-lg">
-                <p className="font-bold text-xl tracking-tight">D.E.E.P</p>
-                <p className="text-xs font-medium mt-0.5">Growing Deep to Reach Wide</p>
-              </div>
-            </div>
-          </div>
+    <div className="max-lg:text-center">
+      <section className="wrap grid gap-x-12 below-nav lg:grid-cols-12">
+        <h1 className="relative z-10 text-4xl lg:col-span-6 lg:row-start-1 lg:self-end lg:pb-8"><RisingText text="Planted in Embakasi, on purpose" /></h1>
+        <Photo photo={photos.pinkShirt} priority sizes="(min-width: 1024px) 40vw, 100vw" className="mt-10 aspect-[4/5] w-full rounded-card lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:mt-0" />
+        <div className="mt-10 lg:col-span-6 lg:row-start-2 lg:mt-0">
+          <p className="text-xl font-medium text-balance">{opening}</p>
+          {rest.map(paragraph => <p key={paragraph} className="mt-5 max-w-[60ch] text-lg max-lg:mx-auto">{paragraph}</p>)}
         </div>
       </section>
 
-      {/* Vision & Mission */}
-      <section className="py-20 bg-gray-50 dark:bg-gray-900">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid sm:grid-cols-2 gap-6">
-            <div className="p-8 bg-purple-700 rounded-2xl text-white">
-              <Eye size={28} className="text-yellow-400 mb-5" />
-              <h3 className="text-xl font-bold mb-3 tracking-tight">Our Vision</h3>
-              <p className="text-purple-100 leading-relaxed">
-                To be a Christ-centered community that transforms lives through practical faith, discipleship, and purposeful living — growing D.E.E.P to reach wide.
-              </p>
-            </div>
-            <div className="p-8 bg-gray-900 dark:bg-gray-800 rounded-2xl text-white">
-              <Target size={28} className="text-yellow-400 mb-5" />
-              <h3 className="text-xl font-bold mb-3 tracking-tight">Our Mission</h3>
-              <p className="text-gray-300 leading-relaxed">
-                To equip every believer with a structured discipleship journey — from salvation to transformation — through relevant teaching, authentic community, and missional living.
-              </p>
-            </div>
-          </div>
+      <section className="wrap grid items-start gap-6 py-20 md:grid-cols-12 md:py-28">
+        <Photo photo={photos.rowNotebook} sizes="(min-width: 768px) 58vw, 100vw" className="aspect-[3/2] w-full rounded-card md:col-span-7" />
+        <div className="rounded-card bg-brand p-7 text-white md:col-span-6 md:col-start-7 md:-mt-40 md:p-12 lg:col-span-5 lg:col-start-7">
+          <h2 className="text-sm font-bold">Our vision</h2>
+          <p className="mt-3 text-xl font-medium">{vision}</p>
+        </div>
+        <div className="rounded-card bg-deep p-7 text-white md:col-span-6 md:col-start-2 md:p-12 lg:col-span-5 lg:-mt-40">
+          <h2 className="text-sm font-bold">Our mission</h2>
+          <p className="mt-3 text-xl font-medium">{mission}</p>
         </div>
       </section>
 
-      {/* Core Values */}
-      <section className="py-20 bg-white dark:bg-gray-950">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="mb-12">
-            <p className="text-xs font-bold tracking-[0.2em] uppercase text-yellow-600 dark:text-yellow-400 mb-3">What We Stand For</p>
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">Core Values</h2>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {values.map((v, i) => {
-              const accents = [
-                { bg: 'bg-purple-50 dark:bg-purple-900/20', icon: 'text-purple-600 dark:text-purple-400', border: 'hover:border-purple-200 dark:hover:border-purple-800' },
-                { bg: 'bg-yellow-50 dark:bg-yellow-900/20', icon: 'text-yellow-600 dark:text-yellow-500', border: 'hover:border-yellow-200 dark:hover:border-yellow-800' },
-                { bg: 'bg-gray-100 dark:bg-gray-800',       icon: 'text-gray-600 dark:text-gray-400',     border: 'hover:border-gray-300 dark:hover:border-gray-600' },
-                { bg: 'bg-yellow-50 dark:bg-yellow-900/20', icon: 'text-yellow-600 dark:text-yellow-500', border: 'hover:border-yellow-200 dark:hover:border-yellow-800' },
-                { bg: 'bg-purple-50 dark:bg-purple-900/20', icon: 'text-purple-600 dark:text-purple-400', border: 'hover:border-purple-200 dark:hover:border-purple-800' },
-                { bg: 'bg-gray-100 dark:bg-gray-800',       icon: 'text-gray-600 dark:text-gray-400',     border: 'hover:border-gray-300 dark:hover:border-gray-600' },
-              ]
-              const a = accents[i % accents.length]
-              return (
-                <div key={v.title} className={`p-6 border border-gray-100 dark:border-gray-800 rounded-xl ${a.border} transition-colors group`}>
-                  <div className={`w-10 h-10 ${a.bg} rounded-lg flex items-center justify-center mb-4`}>
-                    <v.icon size={18} className={a.icon} />
-                  </div>
-                  <h3 className="font-semibold text-gray-900 dark:text-white mb-2 tracking-tight">{v.title}</h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{v.desc}</p>
+      <section className="bg-night text-white">
+        <div className="wrap grid gap-10 py-20 md:py-28 lg:grid-cols-12">
+          <h2 className="text-3xl lg:sticky lg:top-32 lg:col-span-4 lg:self-start">Our five priorities</h2>
+          <ol className="list-none max-lg:mx-auto max-lg:max-w-3xl lg:col-span-8">
+            {priorities.map((priority, index) => (
+              <li key={priority.name} className="border-b border-white/20 py-7 first:pt-0 last:border-b-0 lg:grid lg:grid-cols-[5rem_1fr]">
+                <span aria-hidden="true" className="text-3xl font-medium text-accent">{index + 1}</span>
+                <div>
+                  <h3 className="text-2xl max-lg:mt-2">{priority.name}</h3>
+                  <p className="mt-2 max-w-[56ch] text-lg text-on-deep-muted max-lg:mx-auto">{priority.meaning}</p>
                 </div>
-              )
-            })}
-          </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* Leadership */}
-      <section className="py-20 bg-gray-50 dark:bg-gray-900">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="mb-12">
-            <p className="text-xs font-bold tracking-[0.2em] uppercase text-gray-500 dark:text-gray-400 mb-3">The Team</p>
-            <div className="flex items-end justify-between">
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">Meet Our Leadership</h2>
-              <Link to="/about/leadership" className="inline-flex items-center gap-1.5 text-sm font-semibold text-yellow-600 dark:text-yellow-400 hover:gap-2.5 transition-all shrink-0">
-                Full Profiles →
-              </Link>
+      <section className="wrap py-20 md:py-28">
+        <h2 className="text-3xl">What matters to us</h2>
+        <dl className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+          {values.map(value => (
+            <div key={value.name}>
+              <dt className="text-2xl font-medium text-brand">{value.name}</dt>
+              <dd className="mt-3 max-w-[34ch] text-lg max-lg:mx-auto">{value.meaning}</dd>
             </div>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {leadership.map(l => (
-              <div key={l.name} className="group">
-                <div className="overflow-hidden rounded-xl mb-4">
-                  <img src={l.img} alt={l.name} className="w-full h-64 object-cover object-top group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <h3 className="font-semibold text-gray-900 dark:text-white tracking-tight">{l.name}</h3>
-                <p className="text-sm text-purple-600 dark:text-purple-400 font-medium mb-2">{l.role}</p>
-                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-3">{l.bio}</p>
-                <a href={`mailto:${l.email}`} className="text-xs text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">{l.email}</a>
-              </div>
-            ))}
-          </div>
+          ))}
+        </dl>
+      </section>
+
+      <section id="beliefs" className="bg-surface">
+        <div className="wrap grid gap-10 py-20 md:py-28 lg:grid-cols-12">
+          <h2 className="text-3xl lg:sticky lg:top-32 lg:col-span-5 lg:self-start">Statement of faith</h2>
+          <ol className="list-none max-lg:mx-auto max-lg:max-w-3xl lg:col-span-7">
+            {beliefs.map(belief => <li key={belief} className="border-b border-rule py-6 text-xl leading-normal first:pt-0 last:border-b-0">{belief}</li>)}
+          </ol>
         </div>
       </section>
 
-      {/* Statement of Faith */}
-      <section className="py-20 bg-white dark:bg-gray-950">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          <div className="mb-12">
-            <p className="text-xs font-bold tracking-[0.2em] uppercase text-yellow-600 dark:text-yellow-400 mb-3">What We Believe</p>
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">Statement of Faith</h2>
-          </div>
-          <div className="space-y-0">
-            {beliefs.map((b, i) => (
-              <div key={i} className="flex items-start gap-4 py-4 border-b border-gray-100 dark:border-gray-800 last:border-0">
-                <CheckCircle size={17} className="text-purple-600 dark:text-purple-400 mt-0.5 shrink-0" />
-                <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-sm">{b}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+      <section className="wrap py-20 md:py-28">
+        <h2 className="text-3xl">Who leads us</h2>
+        <ul className="mt-12 grid gap-8 md:grid-cols-3">
+          {leaders.map(leader => (
+            <li key={leader.name} className="border-t-4 border-brand pt-5">
+              <p className="text-xl font-medium">{leader.name}</p>
+              <p className="mt-1 text-muted">{leader.role}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8"><ArrowLink to="/about/leadership">Read about our leaders</ArrowLink></div>
       </section>
     </div>
   )
